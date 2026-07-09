@@ -2,11 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://forseniors.shop/it/pages/fermento-italiano">
   <title>Redirecionando...</title>
-  <script>window.location.replace("https://forseniors.shop/it/pages/fermento-italiano");</script>
+  <script>
+    var dest = "https://forseniors.shop/it/pages/fermento-italiano" + window.location.search;
+    window.location.replace(dest);
+  </script>
 </head>
 <body>
-  <p>Se vocÃª nÃ£o for redirecionado automaticamente, <a href="https://forseniors.shop/it/pages/fermento-italiano">clique aqui</a>.</p>
+  <p>Se vocÃª nÃ£o for redirecionado automaticamente, <a href="https://forseniors.shop/it/pages/fermento-italiano" id="fallback-link">clique aqui</a>.</p>
+  <script>
+    document.getElementById('fallback-link').href = "https://forseniors.shop/it/pages/fermento-italiano" + window.location.search;
+  </script>
 </body>
 </html>

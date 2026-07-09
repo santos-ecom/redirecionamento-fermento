@@ -44,12 +44,17 @@ foreach ($lang in $redirects.Keys) {
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=$url">
   <title>Redirecionando...</title>
-  <script>window.location.replace("$url");</script>
+  <script>
+    var dest = "$url" + window.location.search;
+    window.location.replace(dest);
+  </script>
 </head>
 <body>
-  <p>Se você não for redirecionado automaticamente, <a href="$url">clique aqui</a>.</p>
+  <p>Se você não for redirecionado automaticamente, <a href="$url" id="fallback-link">clique aqui</a>.</p>
+  <script>
+    document.getElementById('fallback-link').href = "$url" + window.location.search;
+  </script>
 </body>
 </html>
 "@
